@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFG to CNF Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CFG to CNF Converter</h1>
+            <p class="subtitle">Context Free Grammar to Chomsky Normal Form</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="section input-section">
+                <h2>Input CFG</h2>
+                <div class="form-group">
+                    <label for="cfgInput">Enter your CFG productions (one per line):</label>
+                    <textarea id="cfgInput" placeholder="Example:&#10;S -> bA | aB&#10;A -> bAA | aS | a&#10;B -> aBB | bS | b"></textarea>
+                    <small>Format: A -> a | b | AB | ... (Use &lt;ep&gt; for epsilon)</small>
+                </div>
+            </div>
+
+            <!-- Simplification Section -->
+            <div class="section simplification-section">
+                <h2>Simplification of CFG</h2>
+                <div class="simplification-buttons">
+                    <button class="simplify-btn" id="eliminateUselessBtn">
+                        <span class="btn-title">Elimination of Useless Productions</span>
+                    </button>
+                    <button class="simplify-btn" id="eliminateUnitBtn">
+                        <span class="btn-title">Elimination of Unit Productions</span>
+                    </button>
+                    <button class="simplify-btn" id="eliminateNullBtn">
+                        <span class="btn-title">Elimination of Null (ε) Productions</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conversion Section -->
+            <div class="section conversion-section">
+                <button id="convertBtn" class="convert-btn">Convert to CNF</button>
+            </div>
+
+            <!-- Output Section -->
+            <div class="section output-section">
+                <div class="output-container">
+                    <div class="output-column">
+                        <h2>CFG</h2>
+                        <div id="cfgOutput" class="output-box"></div>
+                    </div>
+                    <div class="output-column">
+                        <h2>CNF</h2>
+                        <div id="cnfOutput" class="output-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Steps Section -->
+            <div class="section steps-section">
+                <h2>Conversion Steps</h2>
+                <div id="stepsOutput" class="steps-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="parser.js"></script>
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
